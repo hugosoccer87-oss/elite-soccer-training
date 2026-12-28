@@ -1,3 +1,4 @@
+import { SessionFilm } from "./SessionFilm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
@@ -46,20 +47,7 @@ export default function ServicesPage() {
         </article>
       </section>
 
-      <section id="small-group-video" aria-labelledby="session-title" className="scroll-mt-24 bg-navy py-10 text-white">
-        <div className="section-shell flex flex-col items-center justify-center gap-6 sm:flex-row sm:gap-16">
-          <div className="max-w-sm">
-            <h2 id="session-title" className="mt-3 text-3xl font-black">Inside an EST Session</h2>
-            <p className="mt-3 leading-7 text-slate-200">A closer look at how we train, compete and develop.</p>
-          </div>
-          <video controls playsInline muted preload="none" poster="/images/est-small-group.jpg"
-            src="/images/est-small-group.mp4" width="720" height="1280"
-            aria-label="Players practicing ball control, changes of direction and passing. Silent video."
-            className="aspect-[9/16] w-full max-w-[300px] rounded-xl bg-black shadow-xl">
-            <a href="/images/est-small-group.mp4">Watch the training video</a>
-          </video>
-        </div>
-      </section>
+      <SessionFilm />
 
       <section className="bg-white py-16 sm:py-20">
         <div className="section-shell">
