@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "crypto";
 import { type BookingRecord, type TrainingGroupId } from "@/lib/booking-data";
 import {
+  extendedPrivatePlans,
   getDirectPaymentOption,
   getLaunchPassOption,
   type LaunchPassType,
@@ -405,12 +406,18 @@ export async function createStripeCustomPaymentLinkCheckoutSession(
   const siteUrl = getSiteUrl();
   const selectedPlanType = link.selected_plan_type || link.plan_type;
   const selectedAmountCents = link.selected_amount_cents ?? link.amount_cents;
-  const planLabel = customPaymentLinkPlanLabel(selectedPlanType);
+  const extended = selectedPlanType === "custom_amount"
+    ? extendedPrivatePlans.find(plan => link.notes_to_parent?.startsWith(plan.label))
+    : undefined;
+  if (extended && Number(selectedAmountCents) !== extended.amountCents) {
+    throw new Error("Private training amount does not match the selected plan.");
+  }
+  const planLabel = extended?.title ?? customPaymentLinkPlanLabel(selectedPlanType);
   const params = new URLSearchParams({
     mode: "payment",
     success_url: `${siteUrl}/custom-payment/${link.token}/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${siteUrl}/custom-payment/${link.token}`,
-    allow_promotion_codes: "true",
+    allow_promotion_codes: extended ? "false" : "true",
     client_reference_id: link.id,
     "line_items[0][price_data][currency]": sessionCurrency,
     "line_items[0][price_data][product_data][name]": `Elite Soccer Training CV - ${planLabel}`,

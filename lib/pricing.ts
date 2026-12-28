@@ -59,9 +59,18 @@ export function formatCurrencyFromCents(amountCents: number) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    maximumFractionDigits: 0
+    minimumFractionDigits: amountCents % 100 ? 2 : 0,
+    maximumFractionDigits: 2
   }).format(amountCents / 100);
 }
+
+export const extendedPrivatePlans = [1, 3].map(count => {
+  const unit = sessionUnitAmountCents * 90 / 60;
+  const amountCents = count * unit;
+  const title = count === 1 ? "1 private 90-minute session" : "3 private 90-minute sessions";
+  const detail = count === 1 ? "" : " (" + formatCurrencyFromCents(unit) + " each)";
+  return { id: "private90_" + count, title, amountCents, label: title + " — " + formatCurrencyFromCents(amountCents) + detail };
+});
 
 export function getLaunchPassOption(passType: LaunchPassType) {
   return launchPassOptions[passType];
