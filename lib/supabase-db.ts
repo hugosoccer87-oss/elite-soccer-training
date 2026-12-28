@@ -1405,6 +1405,7 @@ export async function markCustomPaymentLinkViewed(token: string) {
 }
 
 export async function updateCustomPaymentLink(input: {
+  suggestedAvailability?: string;
   id: string;
   status?: CustomPaymentLinkStatus;
   selectedSessionIds?: string[];
@@ -1437,6 +1438,7 @@ export async function updateCustomPaymentLink(input: {
   paidAt?: string | null;
 }) {
   const patch: Partial<CustomPaymentLinkRow> = {};
+  if (input.suggestedAvailability !== undefined) patch.suggested_availability = input.suggestedAvailability.trim() || null;
 
   if (input.status) patch.status = input.status;
   if (input.selectedSessionIds) patch.selected_session_ids = input.selectedSessionIds;
