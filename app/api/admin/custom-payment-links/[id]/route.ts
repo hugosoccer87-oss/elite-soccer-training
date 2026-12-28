@@ -23,12 +23,27 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
 
   const { id } = await context.params;
   const payload = (await request.json().catch(() => null)) as {
-    action?: "mark_sent" | "cancel" | "resend";
+    action?: "mark_sent" | "cancel" | "resend" | "schedule";
+    schedule?: string;
   } | null;
   const details = await getCustomPaymentLinkById(id);
 
   if (!details) {
     return NextResponse.json({ error: "Custom payment link was not found." }, { status: 404 });
+  }
+
+  if (payload?.action === "schedule") {
+    if (details.link.link_mode !== "payment_only" || !["draft", "sent", "viewed"].includes(details.link.status)) {
+      return NextResponse.json({ error: "Only open payment-only links can be updated." }, { status: 409 });
+    }
+    if (typeof payload.schedule !== "string" || payload.schedule.length > 1200) {
+      return NextResponse.json({ error: "Use up to 1200 characters." }, { status: 400 });
+    }
+    const schedule = payload.schedule.trim();
+    const link = await updateCustomPaymentLink({
+      id, suggestedAvailability: schedule ? "Confirmed schedule\n" + schedule : ""
+    });
+    return NextResponse.json({ status: "updated", link });
   }
 
   if (payload?.action === "cancel") {
