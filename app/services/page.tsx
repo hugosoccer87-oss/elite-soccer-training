@@ -26,6 +26,9 @@ export default function ServicesPage() {
           <p className="text-xs font-black uppercase tracking-widest text-blue-700">Ages 13–18 · 60 minutes</p>
           <h2 className="mt-3 text-2xl font-black text-navy">Elite Performance small groups</h2>
           <p className="mt-3 leading-7 text-slate-700">{groupSizeMessage} Work on receiving, combining and finishing against live defenders.</p>
+          <a href="#small-group-video" className="mt-4 inline-flex items-center gap-2 self-start font-bold text-blue-700 hover:underline">
+            <span aria-hidden="true">▶</span> Watch a small group session · 0:27
+          </a>
           <dl className="my-6 flex-1 divide-y divide-slate-200">
             {pricingOptions.map(option=><div key={option.title} className="flex justify-between gap-3 py-3"><dt>{option.title}</dt><dd className="font-black text-navy">{option.price}</dd></div>)}
           </dl>
@@ -41,6 +44,22 @@ export default function ServicesPage() {
           </dl>
           <a href="#private-session-request" className="rounded-md bg-navy px-5 py-4 text-center font-bold text-white hover:bg-blue-900">Request private training</a>
         </article>
+      </section>
+
+      <section id="small-group-video" aria-labelledby="session-title" className="scroll-mt-24 bg-navy py-10 text-white">
+        <div className="section-shell flex flex-col items-center justify-center gap-6 sm:flex-row sm:gap-16">
+          <div className="max-w-sm">
+            <p className="text-xs font-black uppercase tracking-widest text-blue-200">Small group training · 0:27</p>
+            <h2 id="session-title" className="mt-3 text-3xl font-black">On the field at DCA</h2>
+            <p className="mt-3 leading-7 text-slate-200">Watch how players use their first touch to set up the next pass.</p>
+          </div>
+          <video controls playsInline muted preload="none" poster="/images/est-small-group.jpg"
+            src="/images/est-small-group.mp4" width="720" height="1280"
+            aria-label="Players practicing ball control, changes of direction and passing. Silent video."
+            className="aspect-[9/16] w-full max-w-[300px] rounded-xl bg-black shadow-xl">
+            <a href="/images/est-small-group.mp4">Watch the training video</a>
+          </video>
+        </div>
       </section>
 
       <section className="bg-white py-16 sm:py-20">
