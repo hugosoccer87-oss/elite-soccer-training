@@ -1,5 +1,7 @@
 "use client";
 
+import { extendedPrivatePlans } from "@/lib/pricing";
+
 import { useEffect, useMemo, useState } from "react";
 import { bookingNotificationEmail, getTrainingGroupSessionLabel, slotCapacity, trainingGroups, type TrainingGroupId } from "@/lib/booking-data";
 import { privateSessionTrainingFocusValue } from "@/lib/session-focus";
@@ -1735,6 +1737,8 @@ export function AdminAvailability() {
   const [customLinkParentEmail, setCustomLinkParentEmail] = useState("");
   const [customLinkParentPhone, setCustomLinkParentPhone] = useState("");
   const [customLinkGroup, setCustomLinkGroup] = useState<TrainingGroupId>("elite-performance");
+  const [extendedId, setExtendedId] = useState("");
+  const extendedPlan = extendedPrivatePlans.find(plan => plan.id === extendedId);
   const [customLinkPlanType, setCustomLinkPlanType] = useState<CustomPaymentLinkPlanType>("single_session");
   const [customLinkAllowedOptions, setCustomLinkAllowedOptions] = useState<CustomPaymentLinkPlanType[]>(["single_session"]);
   const [customLinkMode, setCustomLinkMode] = useState<CustomPaymentLinkMode>("payment_plus_choose_sessions");
@@ -2442,6 +2446,20 @@ export function AdminAvailability() {
       privateSessionAvailability
     ]
   );
+
+  function chooseLinkPlan(value: string) {
+    const plan = extendedPrivatePlans.find(item => item.id === value);
+    setExtendedId(plan?.id ?? "");
+    const type = plan ? "custom_amount" : value as CustomPaymentLinkPlanType;
+    setCustomPaymentPlan(type);
+    if (plan) {
+      setCustomLinkAmount((plan.amountCents / 100).toFixed(2));
+      setCustomLinkAllowedPrivateSessionIds([]);
+    } else if (extendedPlan) {
+      setCustomLinkAmount(customPaymentLinkPlanOptions.find(item => item.value === type)?.defaultAmount ?? "0");
+      if (type !== "custom_amount" && type !== "private_1_on_1") setCustomLinkMode("payment_plus_choose_sessions");
+    }
+  }
 
   function setCustomPaymentPlan(planType: CustomPaymentLinkPlanType) {
     setCustomLinkPlanType(planType);
@@ -3712,7 +3730,7 @@ export function AdminAvailability() {
           privateSessionAmount: Number(customLinkAmount) || 0,
           linkMode: customLinkMode,
           amount: Number(customLinkAmount) || 0,
-          notesToParent: customLinkNotesToParent,
+          notesToParent: [extendedPlan?.label, customLinkNotesToParent].filter(Boolean).join("\n"),
           internalNote: customLinkInternalNote,
           suggestedAvailability: customLinkSuggestedAvailability,
           proposedSessionIds: customLinkMode === "payment_plus_confirm_proposed_schedule" ? customLinkProposedSessionIds : [],
@@ -3732,6 +3750,7 @@ export function AdminAvailability() {
       setCustomLinkParentName("");
       setCustomLinkParentEmail("");
       setCustomLinkParentPhone("");
+      setExtendedId("");
       setCustomLinkPlanType("single_session");
       setCustomLinkAllowedOptions(["single_session"]);
       setCustomLinkMode("payment_plus_choose_sessions");
@@ -6721,9 +6740,10 @@ export function AdminAvailability() {
                   Plan / Session Type
                   <select
                     className={inputClass}
-                    value={customLinkPlanType}
-                    onChange={(event) => setCustomPaymentPlan(event.target.value as CustomPaymentLinkPlanType)}
+                    value={extendedId || customLinkPlanType}
+                    onChange={(event) => chooseLinkPlan(event.target.value)}
                   >
+                    {extendedPrivatePlans.map(plan => <option key={plan.id} value={plan.id}>{plan.label}</option>)}
                     {customPaymentLinkPlanOptions.map((option) => (
                       <option key={option.value} value={option.value}>
                         {option.label}
@@ -6751,12 +6771,13 @@ export function AdminAvailability() {
                 </label>
                 <label className="grid gap-2 text-xs font-black uppercase text-slate-500">
                   Amount to Charge
-                  <input className={inputClass} type="number" min={0} step="0.01" value={customLinkAmount} onChange={(event) => setCustomLinkAmount(event.target.value)} />
+                  <input className={inputClass} type="number" min={0} step="0.01" readOnly={Boolean(extendedPlan)} value={customLinkAmount} onChange={(event) => setCustomLinkAmount(event.target.value)} />
                   <span className="text-[11px] font-bold normal-case text-slate-500">
                     Used for Private 1-on-1 or custom pricing. Standard package prices stay fixed.
                   </span>
                 </label>
                 <div className="grid gap-3 rounded-lg border border-slate-200 bg-mist p-4 lg:col-span-3">
+                  {extendedPlan ? <p className="text-sm font-bold text-navy">{extendedPlan.label}. Payment only. Confirm and reserve each 90-minute time separately. No promo codes.</p> : <>
                   <div>
                     <p className="text-xs font-black uppercase text-slate-500">Allowed Purchase Options</p>
                     <p className="mt-1 text-sm font-semibold text-slate-600">
@@ -6786,6 +6807,7 @@ export function AdminAvailability() {
                         );
                       })}
                   </div>
+                  </>}
                 </div>
                 <label className="grid gap-2 text-xs font-black uppercase text-slate-500 lg:col-span-3">
                   Notes to Parent

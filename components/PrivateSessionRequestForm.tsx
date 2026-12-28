@@ -1,5 +1,7 @@
 "use client";
 
+import { extendedPrivatePlans } from "@/lib/pricing";
+
 import { useState, type FormEvent } from "react";
 import { MailIcon } from "./Icons";
 
@@ -19,7 +21,9 @@ export function PrivateSessionRequestForm({ embedded = false }: PrivateSessionRe
     setIsSubmitting(true);
     setStatus("");
 
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const plan = extendedPrivatePlans.find(item => item.id === formData.get("plan"));
     const payload = {
       playerName: String(formData.get("playerName") ?? ""),
       playerAge: String(formData.get("playerAge") ?? ""),
@@ -28,7 +32,7 @@ export function PrivateSessionRequestForm({ embedded = false }: PrivateSessionRe
       parentPhone: String(formData.get("parentPhone") ?? ""),
       preferredTimes: String(formData.get("preferredTimes") ?? ""),
       focusAreas: [],
-      notes: String(formData.get("notes") ?? "")
+      notes: [plan?.label, String(formData.get("notes") ?? "")].filter(Boolean).join("\n")
     };
 
     try {
@@ -46,7 +50,7 @@ export function PrivateSessionRequestForm({ embedded = false }: PrivateSessionRe
         return;
       }
 
-      event.currentTarget.reset();
+      form.reset();
       setStatus(result.message ?? "Thank you. We received your private session request and will contact you to confirm availability.");
     } catch {
       setStatus("Private session request could not be sent. Please try again.");
@@ -96,6 +100,15 @@ export function PrivateSessionRequestForm({ embedded = false }: PrivateSessionRe
           <input className={inputClass} name="preferredTimes" placeholder="Example: weekday mornings, Tue/Thu evenings" required />
         </label>
       </div>
+
+      <label className="grid gap-2 text-sm font-bold text-navy">
+        Private training
+        <select className={inputClass} name="plan" defaultValue="">
+          <option value="">Standard request / other</option>
+          {extendedPrivatePlans.map(plan => <option key={plan.id} value={plan.id}>{plan.label}</option>)}
+        </select>
+        <span className="font-normal text-slate-600">For three sessions, include all three preferred dates and times above. Coach Hugo will confirm the schedule and send a payment link.</span>
+      </label>
 
       <label className="grid gap-2 text-sm font-bold text-navy">
         Training Goals / Notes
