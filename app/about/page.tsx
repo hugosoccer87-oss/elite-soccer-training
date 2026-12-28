@@ -1,3 +1,4 @@
+import { CoachGallery } from "./CoachGallery";
 import Image from "next/image";
 import Link from "next/link";
 import { ParentReviewsSection } from "@/components/ParentReviewsSection";
@@ -49,6 +50,7 @@ export default function AboutPage() {
           <a className="inline-block font-bold text-blue-700 hover:underline" href="https://www.nbcpalmsprings.com/sports/2026/07/28/desert-empire-surf-representing-the-coachella-valley-on-the-international-stage-in-northern-ireland">Read the NBC Palm Springs story →</a>
         </div>
       </section>
+      <CoachGallery />
       <ParentReviewsSection background="white" showBookButton={false} />
       <section className="bg-navy py-14 text-white">
         <div className="section-shell flex flex-wrap items-center justify-between gap-5">
