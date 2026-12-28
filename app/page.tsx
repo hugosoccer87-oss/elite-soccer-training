@@ -1,3 +1,4 @@
+import { TrainingFilm } from "./TrainingFilm";
 import Image from "next/image";
 import Link from "next/link";
 import { ParentReviewsSection } from "@/components/ParentReviewsSection";
@@ -22,19 +23,19 @@ export default function HomePage() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-navy text-white">
-        <Image src="/images/home-hero-athletes.png" alt="" fill priority sizes="100vw" className="object-cover object-[73%_center]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/80 to-navy/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent" />
-        <div className="section-shell relative py-16 sm:py-24 lg:py-32">
+        <TrainingFilm />
+        <div className="section-shell relative pb-12 pt-2 sm:pb-16 lg:py-20">
+          <div className="lg:max-w-[48%]">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-200">Bermuda Dunes · Coachella Valley</p>
-          <h1 className="mt-5 max-w-3xl text-balance text-5xl font-black leading-none tracking-tight sm:text-6xl lg:text-7xl">
+          <h1 className="mt-5 max-w-3xl text-balance text-5xl font-black leading-none tracking-tight sm:text-6xl lg:text-6xl xl:text-7xl">
             {business.tagline}
           </h1>
           <p className="mt-6 max-w-xl text-balance text-xl font-bold leading-7 text-white sm:text-2xl">The Coachella Valley’s home for elite player development.</p>
           <p className="mt-2 max-w-xl text-base leading-7 text-slate-100">Private and small group soccer training for players serious about improving.</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/booking" className={button}>Book small group training</Link>
             <Link href={privateUrl} className="inline-flex items-center justify-center rounded-md border border-white/60 bg-navy/40 px-6 py-4 text-sm font-black hover:bg-white/20">Request private training</Link>
+          </div>
           </div>
         </div>
       </section>
