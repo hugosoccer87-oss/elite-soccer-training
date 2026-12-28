@@ -30,8 +30,8 @@ export default function HomePage() {
           <h1 className="mt-5 max-w-3xl text-balance text-5xl font-black leading-none tracking-tight sm:text-6xl lg:text-7xl">
             {business.tagline}
           </h1>
-          <p className="mt-6 max-w-xl text-balance text-xl font-bold leading-7 text-white sm:text-2xl">Beat the pressure. Find the pass. Finish the play.</p>
-          <p className="mt-2 max-w-xl text-base leading-7 text-slate-100">Join Coach Hugo Chaparro for private and small group soccer training in the Coachella Valley.</p>
+          <p className="mt-6 max-w-xl text-balance text-xl font-bold leading-7 text-white sm:text-2xl">The Coachella Valley’s home for elite player development.</p>
+          <p className="mt-2 max-w-xl text-base leading-7 text-slate-100">Private and small group soccer training for players serious about improving.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/booking" className={button}>Book small group training</Link>
             <Link href={privateUrl} className="inline-flex items-center justify-center rounded-md border border-white/60 bg-navy/40 px-6 py-4 text-sm font-black hover:bg-white/20">Request private training</Link>
