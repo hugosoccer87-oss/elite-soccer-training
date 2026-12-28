@@ -19,7 +19,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Programs"
         title="Small group and private soccer development."
-        description={`EST CV training options are built around focused coaching, competitive repetition, confidence, and game performance. Every session is 60 minutes and starts at $55 per player. ${groupSizeMessage}`}
+        description={`EST CV training options are built around focused coaching, competitive repetition, confidence, and game performance. Standard sessions are 60 minutes and start at $55 per player. Request private 90-minute sessions below for $82.50 each or $247.50 for three. ${groupSizeMessage}`}
       />
 
       <section className="bg-mist py-16 sm:py-20">
