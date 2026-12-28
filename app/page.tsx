@@ -1,3 +1,4 @@
+import { InstagramSection } from "./InstagramSection";
 import { TrainingFilm } from "./TrainingFilm";
 import Image from "next/image";
 import Link from "next/link";
@@ -71,6 +72,7 @@ export default function HomePage() {
         </div>
       </section>
       <ParentReviewsSection />
+      <InstagramSection />
       <section className="section-shell grid gap-8 py-16 lg:grid-cols-[1fr_2fr]">
         <div><h2 className="text-3xl font-black text-navy">Before your first session</h2><Link href="/contact" className="mt-4 inline-block font-bold text-blue-700 hover:underline">Ask Coach Hugo →</Link></div>
         <div className="divide-y divide-slate-200 border-y border-slate-200">
