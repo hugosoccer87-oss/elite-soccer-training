@@ -1,201 +1,78 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BallIcon, BoltIcon, ShieldIcon, TargetIcon } from "@/components/Icons";
 import { ParentReviewsSection } from "@/components/ParentReviewsSection";
-import { SectionHeader } from "@/components/SectionHeader";
-import { TrainingCard } from "@/components/TrainingCard";
-import { benefits, business, services } from "@/lib/site-data";
+import { business } from "@/lib/site-data";
+import { extendedPrivatePlans, formatCurrencyFromCents, sessionPriceLabel } from "@/lib/pricing";
 
-const benefitIcons = [TargetIcon, ShieldIcon, BoltIcon, BallIcon, ShieldIcon];
-const coachCards = [
-  {
-    title: "Coach Hugo's Background",
-    copy:
-      "Originally from South Gate, Los Angeles, Coach Hugo Chaparro brings 15 years of coaching experience across boys, girls, coed middle school, and high school soccer. He currently coaches with Desert Empire Surf and Desert Christian Academy."
-  },
-  {
-    title: "Coaching Philosophy",
-    copy:
-      "Every session is built around accountability, detail, intensity, and game-like repetition. The goal is to help players improve their technique, confidence, speed of play, decision-making, and competitive habits."
-  },
-  {
-    title: "Why EST Started",
-    copy:
-      "Elite Soccer Training CV was created to give Coachella Valley players a focused, professional small group environment to grow, compete, and reach higher levels."
-  }
+export const metadata = {
+  title: { absolute: "Elite Soccer Training CV | Private & Small Group Soccer in the Coachella Valley" },
+  description: "Train with Coach Hugo Chaparro in Bermuda Dunes. Explore private soccer lessons and small groups of up to six players at Desert Christian Academy."
+};
+
+const privateUrl = "/services#private-session-request";
+const button = "inline-flex items-center justify-center rounded-md bg-blue-700 px-6 py-4 text-sm font-black text-white transition hover:bg-blue-800";
+const questions = [
+  ["Where do we meet?", business.location + ". Please arrive 15 minutes early."],
+  ["What should my player bring?", "Bring plenty of water and come ready to train."],
+  ["Which option fits my player?", "Small groups give players teammates and opponents to read. Choose private training for individual feedback on a specific skill or position. If your player is outside the listed group age range, send a private request."],
+  ["How do I reserve a 90-minute session?", "Submit a private request with your preferred dates and times. Coach Hugo will confirm availability and send a link for the waiver and payment. For three sessions, include all three dates in your request."]
 ];
 
 export default function HomePage() {
   return (
     <>
-      <section className="relative isolate flex min-h-[calc(100svh-6rem)] items-center overflow-hidden bg-navy text-white">
-        <Image
-          src="/images/home-hero-athletes.png"
-          alt="Coach and youth soccer player training on a field"
-          fill
-          className="object-cover object-[74%_center] sm:object-[72%_center]"
-          priority
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/80 to-navy/15" />
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy to-transparent" />
-
-        <div className="section-shell relative z-10 py-16">
-          <div className="max-w-3xl">
-            <Image
-              src="/images/est-cv-logo.png"
-              alt="Elite Soccer Training CV logo"
-              width={128}
-              height={128}
-              className="mb-7 h-24 w-24 object-contain"
-            />
-            <p className="text-sm font-black uppercase text-electric">Coachella Valley</p>
-            <h1 className="mt-4 text-5xl font-black leading-none text-balance sm:text-6xl lg:text-7xl">
-              {business.tagline}
-            </h1>
-            <p className="mt-6 max-w-[20rem] text-lg leading-8 text-slate-100 sm:max-w-2xl sm:text-xl">
-              {business.subheadline}
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/booking"
-                className="inline-flex justify-center rounded-md bg-electric px-7 py-4 text-sm font-black uppercase text-white shadow-xl shadow-electric/25 transition hover:bg-blue-500"
-              >
-                Book Training
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex justify-center rounded-md border border-white/30 bg-white/10 px-7 py-4 text-sm font-black uppercase text-white transition hover:bg-white/20"
-              >
-                View Programs
-              </Link>
-            </div>
+      <section className="relative isolate overflow-hidden bg-navy text-white">
+        <Image src="/images/home-hero-athletes.png" alt="" fill priority sizes="100vw" className="object-cover object-[73%_center]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/80 to-navy/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent" />
+        <div className="section-shell relative py-16 sm:py-24 lg:py-32">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-200">Bermuda Dunes · Coachella Valley</p>
+          <h1 className="mt-5 max-w-3xl text-5xl font-black leading-none tracking-tight sm:text-6xl lg:text-7xl">
+            Train with a college<br className="hidden sm:block" /> soccer coach.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-7 text-slate-100">Work on your first touch, read pressure and make quicker decisions with Coach Hugo Chaparro, Associate Head Coach for College of the Desert Women’s Soccer.</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href="/booking" className={button}>Book small group training</Link>
+            <Link href={privateUrl} className="inline-flex items-center justify-center rounded-md border border-white/60 bg-navy/40 px-6 py-4 text-sm font-black hover:bg-white/20">Request private training</Link>
           </div>
         </div>
       </section>
-
-      <section className="bg-navy py-14 text-white sm:py-16">
+      <section className="bg-mist py-14 sm:py-20">
         <div className="section-shell">
-          <div className="max-w-3xl">
-            <p className="text-sm font-black uppercase text-electric">Trusted Training</p>
-            <h2 className="mt-3 text-3xl font-black leading-tight text-white sm:text-4xl">
-              Organized, professional, high-energy sessions built for player development.
-            </h2>
-          </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <p className="text-xs font-black uppercase tracking-widest text-blue-700">Training options</p>
+          <h2 className="mt-3 text-3xl font-black text-navy sm:text-4xl">How do you want to train?</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
             {[
-              ["Professional Standards", "Clear session structure, simple communication, and a serious training environment."],
-              ["Competitive Energy", "Players train with tempo, pressure, and accountability in every small group."],
-              ["Development Focus", "Every activity is selected to improve confidence, technique, and game performance."]
-            ].map(([title, copy]) => (
-              <article key={title} className="rounded-lg border border-white/15 bg-white/10 p-5">
-                <p className="text-sm font-black uppercase text-electric">{title}</p>
-                <p className="mt-3 text-sm leading-6 text-slate-300">{copy}</p>
+              {title:"Small group", detail:"Ages 13–18 · Up to 6 players", price:sessionPriceLabel, time:"60 minutes per player", copy:"Receive with a defender on your back, combine with a teammate and finish under pressure. Small groups give you repeated chances to solve the same game situation in different ways.", href:"/booking", action:"See available sessions"},
+              {title:"Private 1-on-1", detail:"Individual coaching · By request", price:formatCurrencyFromCents(extendedPrivatePlans[0].amountCents), time:"90 minutes", copy:"Bring a moment from your last game that you want to improve. We’ll build the session around it. You can also request 60 minutes for $55 or three 90-minute sessions for $247.50.", href:privateUrl, action:"Request a private session"}
+            ].map(item => (
+              <article key={item.title} className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+                <h3 className="text-2xl font-black text-navy">{item.title}</h3>
+                <p className="mt-1 text-sm font-semibold text-slate-600">{item.detail}</p>
+                <p className="my-5 flex-1 leading-7 text-slate-700">{item.copy}</p>
+                <div className="flex flex-wrap items-center gap-x-3 border-t border-slate-200 pt-5"><strong className="text-3xl font-black text-navy">{item.price}</strong><span className="text-sm text-slate-600">{item.time}</span></div>
+                <Link href={item.href} className="mt-5 font-bold text-blue-700 hover:underline">{item.action} →</Link>
               </article>
             ))}
           </div>
+          <Link href="/services" className="mt-6 inline-block font-bold text-navy underline underline-offset-4">Compare programs and package prices</Link>
         </div>
       </section>
-
-      <section className="bg-white py-16 sm:py-20">
-        <div className="section-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div className="relative overflow-hidden rounded-lg">
-            <Image
-              src="/images/coach-hugo.jpg"
-              alt="Coach Hugo Chaparro, Elite Soccer Training CV"
-              width={900}
-              height={610}
-              className="aspect-[4/3] w-full object-cover object-[50%_24%]"
-            />
-            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-navy/90 to-transparent p-6 text-white">
-              <p className="text-sm font-black uppercase text-electric">Coach Hugo Chaparro</p>
-              <p className="mt-2 max-w-sm text-sm leading-6 text-slate-100">
-                Player-first coaching with a premium, structured training environment.
-              </p>
-            </div>
-          </div>
-          <div>
-            <SectionHeader
-              eyebrow="The Elite Soccer Training CV Difference"
-              title="REAL DEVELOPMENT. REAL CONFIDENCE."
-              description="Elite Soccer Training CV uses technical repetition, game-realistic training, confidence building, speed of play, competitive standards, and small group attention to help youth players develop with purpose."
-            />
-            <div className="mt-8 grid gap-4">
-              {coachCards.map((card) => (
-                <div key={card.title} className="border-l-4 border-electric bg-mist p-5">
-                  <h3 className="text-lg font-black text-navy">{card.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{card.copy}</p>
-                </div>
-              ))}
-            </div>
-            <Link
-              href="/about"
-              className="mt-8 inline-flex rounded-md border border-navy px-6 py-3 text-sm font-black text-navy transition hover:border-electric hover:text-electric"
-            >
-              Meet Coach Hugo
-            </Link>
-          </div>
+      <section className="section-shell grid items-center gap-8 py-16 lg:grid-cols-2 lg:gap-14">
+        <Image src="/images/coach-hugo.jpg" alt="Coach Hugo Chaparro" width={920} height={680} className="aspect-[4/3] w-full rounded-xl object-cover object-[50%_24%]" />
+        <div>
+          <p className="text-xs font-black uppercase tracking-widest text-blue-700">Coach Hugo Chaparro</p>
+          <h2 className="mt-3 text-3xl font-black leading-tight text-navy sm:text-4xl">What did you see before the ball arrived?</h2>
+          <p className="mt-5 leading-7 text-slate-700">A midfielder might need to check a shoulder. A striker might need to spot the goalkeeper a second earlier. Once I know what the player saw, we can work on the next decision together.</p>
+          <p className="mt-4 leading-7 text-slate-700">I’ve spent 15 years coaching players, from youth teams in the Coachella Valley to college soccer. My goal is for players to recognize those moments on their own when they’re back with their team.</p>
+          <Link href="/about" className="mt-6 inline-block font-black text-blue-700 hover:underline">Meet Coach Hugo →</Link>
         </div>
       </section>
-
-      <section className="bg-mist py-16 sm:py-20">
-        <div className="section-shell">
-          <SectionHeader
-            eyebrow="Programs"
-            title="Focused soccer development sessions."
-            description="EST CV offers small group and private training options built around confidence, speed of play, technical detail, and game performance."
-          />
-          <div className="mt-10 grid max-w-3xl gap-6">
-            {services.map((service, index) => (
-              <TrainingCard key={service.title} index={index} {...service} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-16 sm:py-20">
-        <div className="section-shell grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-center">
-          <SectionHeader
-            eyebrow="Why Train With Us"
-            title="A premium group training environment parents can trust."
-            description="Sessions are structured, purposeful, and built around measurable player growth, competitive energy, and game-realistic repetition."
-          />
-          <div className="grid gap-4">
-            {benefits.map((benefit, index) => {
-              const Icon = benefitIcons[index];
-
-              return (
-                <article key={benefit.title} className="rounded-lg border border-slate-200 bg-white p-5">
-                  <Icon className="h-8 w-8 text-electric" />
-                  <h3 className="mt-4 text-lg font-black text-navy">{benefit.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{benefit.description}</p>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       <ParentReviewsSection />
-
-      <section className="bg-navy py-16 text-white sm:py-20">
-        <div className="section-shell grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div>
-            <p className="text-sm font-black uppercase text-electric">Ready To Train</p>
-            <h2 className="mt-3 max-w-3xl text-3xl font-black leading-tight text-balance sm:text-5xl">
-              Reserve a small group training session online.
-            </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-6 text-slate-300">
-              Choose the right age group, select an available 60-minute session, sign the waiver, and complete payment
-              in one clean flow.
-            </p>
-          </div>
-          <Link
-            href="/booking"
-            className="inline-flex justify-center rounded-md bg-electric px-8 py-4 text-sm font-black uppercase text-white shadow-xl shadow-electric/25 transition hover:bg-blue-500"
-          >
-            Book A Session
-          </Link>
+      <section className="section-shell grid gap-8 py-16 lg:grid-cols-[1fr_2fr]">
+        <div><h2 className="text-3xl font-black text-navy">Before your first session</h2><Link href="/contact" className="mt-4 inline-block font-bold text-blue-700 hover:underline">Ask Coach Hugo →</Link></div>
+        <div className="divide-y divide-slate-200 border-y border-slate-200">
+          {questions.map(([question,answer])=><details key={question} className="py-5"><summary className="cursor-pointer font-bold text-navy">{question}</summary><p className="mt-3 leading-7 text-slate-700">{answer}</p></details>)}
         </div>
       </section>
     </>
