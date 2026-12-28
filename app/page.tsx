@@ -28,7 +28,7 @@ export default function HomePage() {
         <div className="section-shell relative py-16 sm:py-24 lg:py-32">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-200">Bermuda Dunes · Coachella Valley</p>
           <h1 className="mt-5 max-w-3xl text-balance text-5xl font-black leading-none tracking-tight sm:text-6xl lg:text-7xl">
-            Elite Soccer Training CV
+            {business.tagline}
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-7 text-slate-100">Private and small group soccer training with Coach Hugo Chaparro. Sessions are held at Desert Christian Academy in Bermuda Dunes.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
