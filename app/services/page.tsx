@@ -4,13 +4,13 @@ import { PageHero } from "@/components/PageHero";
 import { PrivateSessionRequestForm } from "@/components/PrivateSessionRequestForm";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpecialRequestForm } from "@/components/SpecialRequestForm";
-import { TrainingCard } from "@/components/TrainingCard";
-import { groupSizeMessage, juneLaunchScheduleNote, services } from "@/lib/site-data";
-import { pricingOptions } from "@/lib/pricing";
+
+import { groupSizeMessage } from "@/lib/site-data";
+import { pricingOptions, extendedPrivatePlans } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Programs",
-  description: "Small group soccer training programs for youth players in the Coachella Valley."
+  description: "Compare private and small group soccer training in Bermuda Dunes, including 60- and 90-minute sessions with Coach Hugo Chaparro."
 };
 
 export default function ServicesPage() {
@@ -18,59 +18,50 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Programs"
-        title="Small group and private soccer development."
-        description={`EST CV training options are built around focused coaching, competitive repetition, confidence, and game performance. Standard sessions are 60 minutes and start at $55 per player. Request private 90-minute sessions below for $82.50 each or $247.50 for three. ${groupSizeMessage}`}
+        title="Choose how you train."
+        description="Join a small group to practice under pressure or request a private session built around your position and goals."
       />
-
-      <section className="bg-mist py-16 sm:py-20">
-        <div className="section-shell grid max-w-5xl gap-6">
-          <div className="rounded-lg border border-electric/20 bg-white p-5 shadow-sm">
-            <p className="text-sm font-black uppercase text-electric">Limited Group Size</p>
-            <p className="mt-2 text-sm leading-6 text-slate-600">{groupSizeMessage}</p>
-          </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-sm font-black uppercase text-electric">Training Pricing</p>
-            <div className="mt-4 grid gap-4 md:grid-cols-3">
-              {pricingOptions.map((option) => (
-                <article key={option.title} className="rounded-lg border border-slate-200 bg-mist p-4">
-                  <h2 className="text-lg font-black text-navy">{option.title} — {option.price}</h2>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{option.description}</p>
-                </article>
-              ))}
-            </div>
-            <p className="mt-4 text-sm font-bold leading-6 text-slate-600">
-              Single Sessions and Training Packages can be purchased through the booking page. Training credits can then be used to reserve available sessions.
-            </p>
-          </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-sm font-black uppercase text-electric">June Schedule Note</p>
-            <p className="mt-2 text-sm leading-6 text-slate-600">{juneLaunchScheduleNote}</p>
-          </div>
-          {services.map((service, index) => (
-            <TrainingCard key={service.title} index={index} {...service} />
-          ))}
-        </div>
+      <section className="section-shell grid gap-6 py-12 lg:grid-cols-2">
+        <article className="panel flex flex-col p-6 sm:p-8">
+          <p className="text-xs font-black uppercase tracking-widest text-blue-700">Ages 13–18 · 60 minutes</p>
+          <h2 className="mt-3 text-2xl font-black text-navy">Elite Performance small groups</h2>
+          <p className="mt-3 leading-7 text-slate-700">{groupSizeMessage} Work on receiving, combining and finishing against live defenders.</p>
+          <dl className="my-6 flex-1 divide-y divide-slate-200">
+            {pricingOptions.map(option=><div key={option.title} className="flex justify-between gap-3 py-3"><dt>{option.title}</dt><dd className="font-black text-navy">{option.price}</dd></div>)}
+          </dl>
+          <Link href="/booking" className="rounded-md bg-blue-700 px-5 py-4 text-center font-bold text-white hover:bg-blue-800">View group openings</Link>
+        </article>
+        <article className="panel flex flex-col p-6 sm:p-8">
+          <p className="text-xs font-black uppercase tracking-widest text-blue-700">All ages · By request</p>
+          <h2 className="mt-3 text-2xl font-black text-navy">Private 1-on-1 training</h2>
+          <p className="mt-3 leading-7 text-slate-700">Tell Coach Hugo what happens in games and what you want to improve. He’ll confirm your dates before sending a payment link.</p>
+          <dl className="my-6 flex-1 divide-y divide-slate-200">
+            <div className="flex justify-between gap-3 py-3"><dt>1 private 60-minute session</dt><dd className="font-black text-navy">{pricingOptions[0].price}</dd></div>
+            {extendedPrivatePlans.map(plan=><div key={plan.id} className="flex justify-between gap-3 py-3"><dt>{plan.title}</dt><dd className="font-black text-navy">${(plan.amountCents/100).toFixed(2)}</dd></div>)}
+          </dl>
+          <a href="#private-session-request" className="rounded-md bg-navy px-5 py-4 text-center font-bold text-white hover:bg-blue-900">Request private training</a>
+        </article>
       </section>
 
       <section className="bg-white py-16 sm:py-20">
         <div className="section-shell">
           <SectionHeader
-            eyebrow="Session Structure"
-            title="Every session has a plan, a tempo, and a clear soccer purpose."
-            description="Players train in a clean, competitive, age-appropriate environment built around repetition, confidence, speed of play, and game-realistic decision making."
+            eyebrow="Training focus"
+            title="What do you want to improve?"
+            description="Choose a focus for your private session and include it in the training goals below."
           />
           <div className="mt-10 grid gap-5 md:grid-cols-4">
-            {["Warm-up + ball mastery", "Technical theme", "Pressure reps", "Finish with game actions"].map((item, index) => (
+            {[["First touch", "Receive across your body and take your first touch away from pressure."], ["Position-specific work", "Practice a winger’s first move, a striker’s run or a defender’s angle of approach."], ["Reading the game", "Scan before receiving and recognize when to turn, combine or play forward."], ["College preparation", "Work on playing faster, communicating early and reacting immediately after losing the ball."]].map(([item, copy], index) => (
               <article key={item} className="rounded-lg border border-slate-200 bg-white p-5">
                 <p className="text-sm font-black text-electric">{String(index + 1).padStart(2, "0")}</p>
-                <h2 className="mt-3 text-lg font-black text-navy">{item}</h2>
+                <h2 className="mt-3 text-lg font-black text-navy">{item}</h2><p className="mt-2 text-sm leading-6 text-slate-700">{copy}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="private-session-request" className="bg-white py-16 sm:py-20">
+      <section id="private-training" className="bg-white py-16 sm:py-20">
         <div className="section-shell grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           <div>
             <p className="text-sm font-black uppercase text-electric">Private 1-on-1</p>
@@ -111,7 +102,7 @@ export default function ServicesPage() {
       <section className="bg-navy py-16 text-white sm:py-20">
         <div className="section-shell flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="max-w-2xl text-3xl font-black leading-tight text-balance">
-            Ready for a high-energy group training environment? Start with a booking request.
+            Ready to train with a group?
           </h2>
           <Link
             href="/booking"
