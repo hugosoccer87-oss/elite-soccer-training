@@ -426,8 +426,8 @@ export function CustomPaymentLinkForm({ link, sessions, privateSessions }: Props
           ) : null}
           {link.suggestedAvailability ? (
             <div className="mt-4 rounded-[8px] bg-blue-50 p-4 text-sm leading-6 text-slate-700">
-              <p className="font-black text-slate-950">Suggested Availability</p>
-              <p className="mt-2 whitespace-pre-line">{link.suggestedAvailability}</p>
+              <p className="font-black text-slate-950">{link.suggestedAvailability.startsWith("Confirmed schedule\n") ? "Confirmed schedule" : "Suggested Availability"}</p>
+              <p className="mt-2 whitespace-pre-line">{link.suggestedAvailability.replace(/^Confirmed schedule\n/, "")}</p>
             </div>
           ) : null}
         </aside>

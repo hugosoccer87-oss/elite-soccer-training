@@ -3774,7 +3774,7 @@ export function AdminAvailability() {
     }
   }
 
-  async function updateCustomPaymentLinkAction(id: string, action: "mark_sent" | "cancel" | "resend") {
+  async function updateCustomPaymentLinkAction(id: string, action: "mark_sent" | "cancel" | "resend" | "schedule", schedule?: string) {
     if (action === "cancel" && !window.confirm("Cancel this private payment link?")) {
       return;
     }
@@ -3789,7 +3789,7 @@ export function AdminAvailability() {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ action })
+        body: JSON.stringify({ action, schedule })
       });
       const result = (await response.json().catch(() => ({}))) as {
         error?: string;
@@ -3807,7 +3807,7 @@ export function AdminAvailability() {
       }
 
       await refreshAdminData(
-        action === "cancel"
+        action === "schedule" ? "Payment page updated. No email sent." : action === "cancel"
           ? "Private payment link cancelled."
           : action === "resend"
             ? result.emailSent
@@ -7232,6 +7232,24 @@ export function AdminAvailability() {
                           </div>
                         ) : null}
                       </div>
+                    ) : null}
+                    {link.link_mode === "payment_only" && ["draft", "sent", "viewed"].includes(link.status) ? (
+                      <details className="mt-4 rounded-lg border p-4">
+                        <summary className="cursor-pointer font-bold text-navy">Edit confirmed schedule and location</summary>
+                        <form className="mt-3 grid gap-3" onSubmit={event => {
+                          event.preventDefault();
+                          const value = String(new FormData(event.currentTarget).get("schedule") ?? "");
+                          if (!value.trim() && link.suggested_availability && !window.confirm("Remove the schedule from this payment page?")) return;
+                          void updateCustomPaymentLinkAction(link.id, "schedule", value);
+                        }}>
+                          <label className="grid gap-2 text-sm font-bold">Confirmed dates, times and location
+                            <textarea name="schedule" className={inputClass} rows={6} maxLength={1200}
+                              defaultValue={(link.suggested_availability || "").replace(/^Confirmed schedule\n/, "")} />
+                          </label>
+                          <p className="text-sm">Replaces availability on this payment page. Does not reserve calendar slots or send email.</p>
+                          <button className={secondaryButtonClass} type="submit" disabled={isSaving}>Save schedule</button>
+                        </form>
+                      </details>
                     ) : null}
                     <div className="mt-4 grid gap-3 rounded-lg border border-slate-200 bg-mist p-4 sm:grid-cols-[1fr_auto]">
                       <input className={inputClass} readOnly value={linkUrl} />
